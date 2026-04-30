@@ -108,10 +108,7 @@ Krishi-Route enables farmers to:
 
 ---
 
-## 🖥 Demo Video
 
-🎥 **[Watch Demo](#)**  
-*(Add your YouTube / Drive link here)*
 
 ---
 
