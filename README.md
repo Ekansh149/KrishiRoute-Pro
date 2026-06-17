@@ -1,163 +1,126 @@
 # 🌾 Krishi-Route — Profit & Logistics Optimizer for Farmers
 
-> 🚜 Google Maps for Farmer Profit Optimization
+> 🚜 Google Maps for Farmer Profit Optimization & Cooperative Ride-sharing
 
-Krishi-Route is a geospatial decision-support platform that helps farmers choose **the most profitable mandi** instead of the nearest one by analyzing:
-
-- Real-time mandi prices
-- Transport cost
-- Distance
-- Net profit
+Krishi-Route is a geospatial decision-support platform that helps farmers choose **the most profitable mandi** instead of the nearest one, and coordinate collaborative crop transportation to minimize logistics costs.
 
 ---
 
 ## 📌 Problem Statement
 
-Most farmers in India sell their crops at the nearest mandi without comparing prices across nearby markets.  
-This results in a loss of **₹5,000 – ₹10,000 per trip** due to:
+Most farmers in India sell their crops at the nearest mandi without comparing prices across nearby markets. This results in a loss of **₹5,000 – ₹10,000 per trip** due to:
+* No profit calculation.
+* Transport cost uncertainty.
+* Lack of price comparison tools.
+* Individual transportation costs (underutilized vehicle capacity).
 
-- No profit calculation
-- Transport cost uncertainty
-- Lack of price comparison tools
-
-Krishi-Route solves this by recommending the mandi that **maximizes net profit**, not just minimizes distance.
+Krishi-Route solves this by recommending the mandi that **maximizes net profit**, and providing a **cooperative ride-sharing portal** for shared logistics.
 
 ---
 
 ## ✨ Key Features
 
-✅ Real-time mandi price integration (Agmarknet)  
-✅ Net profit calculation (Revenue – Transport – Handling cost)  
-✅ Smart mandi recommendation  
-✅ Route visualization on map  
-✅ Profit comparison dashboard  
-✅ Geospatial distance-based transport estimation  
-✅ Dynamic geocoding cache for performance  
-
----
-
-## ⚡ Performance Optimization
-
-Initial API response time: **~35 seconds**  
-Optimized response time: **~3 seconds**
-
-Optimizations implemented:
-
-- 📦 In-memory caching of Agmarknet data
-- ⚡ Haversine distance for fast pre-filtering
-- 🔀 Parallel routing for shortlisted mandis
-- 🧠 Intelligent candidate selection
-- 📍 Dynamic geocoding cache
-
----
-
-## 🧠 How It Works
-
-1. Farmer enters:
-   - Crop
-   - Quantity
-   - Vehicle type
-   - Location
-
-2. System:
-   - Fetches mandi prices
-   - Estimates profit for multiple mandis
-   - Calculates transport cost using distance
-   - Recommends the most profitable mandi
+✅ **Smart Mandi Recommendation**: Profit-maximization based on live market pricing and transport estimates.  
+✅ **Geospatial Route Visualization**: Map-based route tracking with driving/aerial distance estimates.  
+✅ **Multi-Language Support (Vernacular)**: Toggle dynamically between **English, Hindi (हिंदी), Punjabi (ਪੰਜਾਬੀ), Marathi (मराठी), and Telugu (తెలుగు)**.  
+✅ **Clerk Authentication & Roles**: Onboarding flow supporting dedicated **Farmer** and **Transporter** profiles.  
+✅ **Logistics Cost-Sharing System**: Transporters publish rides, farmers book slots, and transport expenses are split equally among participants.  
+✅ **Dynamic Geocoding Cache & Mock Fallback**: In-memory caching with a mock database fallback for Gov API reliability.  
 
 ---
 
 ## 🏗 Tech Stack
 
 ### Frontend
-- React.js
-- TypeScript
-- Leaflet (Maps)
-- Recharts
+* React.js (Vite, TypeScript)
+* Leaflet & React-Leaflet (Maps)
+* Clerk Auth (`@clerk/clerk-react`)
+* TailwindCSS & Framer Motion
 
 ### Backend
-- Node.js
-- Express.js
-- MongoDB
-- REST APIs
-
-### Data & Geospatial
-- Agmarknet API (data.gov.in)
-- OpenStreetMap
-- OSRM (routing engine)
-- Nominatim (geocoding)
-
----
-
-## 📊 Impact
-
-Krishi-Route enables farmers to:
-
-- 💰 Increase income per trip
-- 🧭 Make data-driven selling decisions
-- 🚚 Optimize transport usage
-
----
-
-## 🔮 Future Scope
-
-- 📈 Price prediction (Best day to sell)
-- 🚛 Truck-sharing for nearby farmers
-- ⛽ Fuel-price-aware transport cost
-- 📍 Coverage for 7,000+ mandis across India
-
----
-
-
+* Node.js & Express.js
+* MongoDB & Mongoose
+* OpenStreetMap & OSRM (routing engine)
 
 ---
 
 ## 🛠 Local Setup
 
 ### 1️⃣ Clone the repository
-
 ```bash
-git clone https://github.com/code-Kartik-Rathore/Krishi-Route.git
-cd Krishi-Route
-
-2️⃣ Backend Setup
-cd backend
-npm install
-
-
-Create a .env file:
-
-PORT=3001
-GOVERNMENT_API_KEY=your_api_key
-GOVERNMENT_API_URL=your_api_url
-
-
-Run backend:
-
-npm run dev
-
-3️⃣ Frontend Setup
-cd frontend
-npm install
-npm start
-
-📂 Project Structure
-Krishi-Route
-│── frontend
-│── backend
-│── README.md
+git clone https://github.com/code-Kartik-Rathore/Krishi-Route1.git
+cd Krishi-Route1
 ```
 
-👥 Team Lazy Loaders
+### 2️⃣ Backend Setup
+```bash
+cd backend
+npm install
+```
 
-Built for Hackathon – Problem Statement 6
+Create a `.env` file inside the `backend` folder:
+```env
+PORT=3001
+MONGODB_URI=mongodb://localhost:27017/krishiroute
 
-Kartik Rathore (Team Leader)
-Kanishk Gupta
-Ekansh Aggarwal
-Himanshu Yadav
+# Clerk API Secret Key (Optional)
+CLERK_SECRET_KEY=your_clerk_secret_key_here
 
-🏁 Conclusion
+# Government API (data.gov.in) API Keys
+# GOVERNMENT_API_KEY=your_api_key_here
+# GOVERNMENT_API_URL=https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070
+```
 
-Krishi-Route transforms mandi selection from a distance-based decision into a profit-driven intelligent recommendation system, empowering farmers with data and geospatial insights.
+Start the backend:
+```bash
+npm run dev
+```
 
+### 3️⃣ Frontend Setup
+```bash
+cd ../frontend
+npm install
+```
+
+Create a `.env` file inside the `frontend` folder:
+```env
+# Clerk API Publishable Key
+VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key_here
+```
+
+Start the frontend:
+```bash
+npm run dev
+```
+
+---
+
+## 📂 Project Structure
+```text
+Krishi-Route
+│── backend
+│   ├── models/            # MongoDB Schemas (User, Ride)
+│   ├── routes/            # API Endpoints (calculateProfit, auth, rides)
+│   ├── server.js          # Express server with DB connection
+│   └── .env               # Backend environment keys
+│
+│── frontend
+│   ├── src/
+│   │   ├── components/    # Reusable UI (Navbar, ProtectedRoute, ProfitCard)
+│   │   ├── context/       # State managers (LanguageContext)
+│   │   ├── locales/       # Vernacular dictionaries (en, hi, pa, mr, te)
+│   │   ├── pages/         # View dashboards (Landing, RoleSelection, LogisticsDashboard)
+│   │   ├── App.tsx        # React-Router routes setup
+│   │   └── main.tsx       # Root mounting with Providers
+│   └── .env               # Frontend environment keys
+```
+
+---
+
+## 👥 Contributors (Team Lazy Loaders)
+
+Built for Hackathon – Problem Statement 6.
+* Kartik Rathore (Team Leader)
+* Kanishk Gupta
+* Ekansh Aggarwal
+* Himanshu Yadav
