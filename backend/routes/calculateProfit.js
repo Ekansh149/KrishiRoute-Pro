@@ -37,12 +37,67 @@ const vehicleRates = {
 };
 
 // ----------------------------
+function getMockMandiPrices() {
+  const statesAndDistricts = [
+    { state: 'Delhi', district: 'Delhi', market: 'Azadpur' },
+    { state: 'Haryana', district: 'Sonipat', market: 'Sonipat' },
+    { state: 'Haryana', district: 'Gurgaon', market: 'Gurgaon' },
+    { state: 'Uttar Pradesh', district: 'Gautam Buddha Nagar', market: 'Noida' },
+    { state: 'Haryana', district: 'Faridabad', market: 'Faridabad' },
+    { state: 'Uttar Pradesh', district: 'Ghaziabad', market: 'Ghaziabad' },
+    { state: 'Delhi', district: 'Delhi', market: 'Delhi' }
+  ];
+
+  const crops = [
+    'Onion', 'Tomato', 'Potato', 'Mustard', 'Cotton', 'Castor Seed',
+    'Arhar(Tur/Red Gram)(Whole)', 'Brinjal', 'Mousambi(Sweet Lime)', 'Spinach',
+    'Sweet Potato', 'Apple', 'Banana', 'Bhindi(Ladies Finger)', 'Cabbage',
+    'Capsicum', 'Carrot', 'Cauliflower', 'Coconut Seed', 'Cucumbar(Kheera)',
+    'Garlic', 'Ginger(Green)', 'Green Chilli', 'Lemon', 'Maize', 'Paddy(Common)',
+    'Peas Wet', 'Pumpkin', 'Wheat'
+  ];
+
+  const records = [];
+  const basePrices = {
+    'Onion': 2500, 'Tomato': 3000, 'Potato': 1500, 'Mustard': 5400, 'Cotton': 6500,
+    'Castor Seed': 5800, 'Arhar(Tur/Red Gram)(Whole)': 8000, 'Brinjal': 2000,
+    'Mousambi(Sweet Lime)': 4500, 'Spinach': 1800, 'Sweet Potato': 2200, 'Apple': 8000,
+    'Banana': 2500, 'Bhindi(Ladies Finger)': 2800, 'Cabbage': 1600, 'Capsicum': 3500,
+    'Carrot': 2200, 'Cauliflower': 2400, 'Coconut Seed': 6000, 'Cucumbar(Kheera)': 1800,
+    'Garlic': 9000, 'Ginger(Green)': 8000, 'Green Chilli': 4000, 'Lemon': 6000,
+    'Maize': 2200, 'Paddy(Common)': 2183, 'Peas Wet': 4500, 'Pumpkin': 1200, 'Wheat': 2400
+  };
+
+  for (const crop of crops) {
+    const basePrice = basePrices[crop] || 2000;
+    statesAndDistricts.forEach((mandi, idx) => {
+      const variance = (idx - 3) * 50;
+      const price = basePrice + variance;
+      records.push({
+        state: mandi.state,
+        district: mandi.district,
+        mandi: mandi.market,
+        commodity: crop,
+        price: price,
+        minPrice: Math.round(price * 0.9),
+        maxPrice: Math.round(price * 1.1),
+        arrivalDate: new Date().toLocaleDateString('en-GB')
+      });
+    });
+  }
+  return records;
+}
+
 // LOAD MANDI DATA ONCE
 // ----------------------------
 async function getMandiPrices() {
   try {
     const apiKey = process.env.GOVERNMENT_API_KEY;
     const apiUrl = process.env.GOVERNMENT_API_URL;
+    if (!apiUrl) {
+      console.log('GOVERNMENT_API_URL is not set, skipping API fetch.');
+      return [];
+    }
     const url = `${apiUrl}?api-key=${apiKey}&offset=0&limit=500&format=json`;
 
     const response = await fetch(url);
@@ -54,9 +109,9 @@ async function getMandiPrices() {
         district: record.district,
         mandi: record.market,
         commodity: record.commodity,
-        price: record.modal_price || 0,
-        minPrice: record.min_price || 0,
-        maxPrice: record.max_price || 0,
+        price: Number(record.modal_price) || 0,
+        minPrice: Number(record.min_price) || 0,
+        maxPrice: Number(record.max_price) || 0,
         arrivalDate: record.arrival_date
       }));
     }
@@ -70,6 +125,10 @@ async function getMandiPrices() {
 
 async function loadMandiPricesOnce() {
   mandiDataCache = await getMandiPrices();
+  if (mandiDataCache.length === 0) {
+    console.log("Government API fetch failed or returned no data. Falling back to local mock mandi prices.");
+    mandiDataCache = getMockMandiPrices();
+  }
   console.log("Mandi data loaded:", mandiDataCache.length);
 }
 

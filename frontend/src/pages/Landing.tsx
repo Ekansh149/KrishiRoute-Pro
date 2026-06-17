@@ -16,46 +16,49 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import CalculatorCard from '../components/CalculatorCard';
-
-const HIGHLIGHTS = [
-  'Live government mandi prices',
-  'Transport-aware profit calculation',
-  'Smart mandi recommendations',
-];
-
-const STEPS = [
-  {
-    icon: Sprout,
-    title: 'Select crop & quantity',
-    description: 'Choose your crop and how much you want to sell (in quintals).',
-  },
-  {
-    icon: Truck,
-    title: 'Choose transport & location',
-    description: 'Pick your vehicle and enter your location for accurate distance.',
-  },
-  {
-    icon: BarChart3,
-    title: 'Fetch live mandi prices',
-    description: 'We use official government API to get real-time prices across mandis.',
-  },
-  {
-    icon: Target,
-    title: 'Get best mandi with max profit',
-    description: 'We recommend the mandi that gives you the highest net profit.',
-  },
-];
-
-const BENEFITS = [
-  { icon: IndianRupee, title: 'Higher profit per trip', desc: 'Sell where you earn more, not just where it\'s nearest.' },
-  { icon: ShieldCheck, title: 'Verified government data', desc: 'Prices from data.gov.in — transparent and trustworthy.' },
-  { icon: Truck, title: 'Transport-aware pricing', desc: 'Fuel and vehicle cost included in every recommendation.' },
-  { icon: Clock, title: 'Saves time & fuel', desc: 'One decision, one route — no guesswork.' },
-  { icon: MapPinned, title: 'Location-based results', desc: 'Recommendations based on your actual location.' },
-  { icon: Heart, title: 'Farmer-first design', desc: 'Built for Indian farmers, in your language and context.' },
-];
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Landing() {
+  const { language, setLanguage, t } = useLanguage();
+
+  const highlights = [
+    t.highlight1,
+    t.highlight2,
+    t.highlight3,
+  ];
+
+  const steps = [
+    {
+      icon: Sprout,
+      title: t.step1Title,
+      description: t.step1Desc,
+    },
+    {
+      icon: Truck,
+      title: t.step2Title,
+      description: t.step2Desc,
+    },
+    {
+      icon: BarChart3,
+      title: t.step3Title,
+      description: t.step3Desc,
+    },
+    {
+      icon: Target,
+      title: t.step4Title,
+      description: t.step4Desc,
+    },
+  ];
+
+  const benefits = [
+    { icon: IndianRupee, title: t.benefit1Title, desc: t.benefit1Desc },
+    { icon: ShieldCheck, title: t.benefit2Title, desc: t.benefit2Desc },
+    { icon: Truck, title: t.benefit3Title, desc: t.benefit3Desc },
+    { icon: Clock, title: t.benefit4Title, desc: t.benefit4Desc },
+    { icon: MapPinned, title: t.benefit5Title, desc: t.benefit5Desc },
+    { icon: Heart, title: t.benefit6Title, desc: t.benefit6Desc },
+  ];
+
   return (
     <div className="min-h-screen bg-[hsl(var(--krishi-neutral-bg))]">
       {/* ─────────────────────────────────────────────────────────────────────
@@ -67,18 +70,32 @@ export default function Landing() {
             <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white text-lg shadow-lg shadow-primary/25">
               🚜
             </span>
-            <span className="font-heading font-bold text-slate-800">Krishi-Route</span>
+            <span className="font-heading font-bold text-slate-800">{t.brandName}</span>
           </Link>
           <div className="flex items-center gap-3">
             <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              Live API
+              {t.liveApi}
             </span>
+            
+            {/* Language Switcher Dropdown */}
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as any)}
+              className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold py-1.5 px-2 sm:px-2.5 rounded-xl border border-slate-200 outline-none cursor-pointer transition"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिंदी</option>
+              <option value="pa">ਪੰਜਾਬੀ</option>
+              <option value="mr">मराठी</option>
+              <option value="te">తెలుగు</option>
+            </select>
+
             <a
               href="#calculator"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-primary text-white font-semibold text-sm hover:bg-primary-hover transition"
+              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-primary text-white font-semibold text-xs sm:text-sm hover:bg-primary-hover transition"
             >
-              Find best mandi
+              {t.findBestMandi}
               <ChevronRight className="w-4 h-4" />
             </a>
           </div>
@@ -100,7 +117,7 @@ export default function Landing() {
                 transition={{ duration: 0.5 }}
                 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight"
               >
-                Find the most profitable mandi for your crops
+                {t.heroTitle}
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 16 }}
@@ -108,7 +125,7 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: 0.1 }}
                 className="mt-6 text-lg sm:text-xl text-slate-600 max-w-xl"
               >
-                Live government prices + transport cost = maximum farmer profit.
+                {t.heroSubtitle}
               </motion.p>
               <motion.ul
                 initial={{ opacity: 0 }}
@@ -116,7 +133,7 @@ export default function Landing() {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="mt-8 space-y-3"
               >
-                {HIGHLIGHTS.map((item, i) => (
+                {highlights.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-slate-700 font-medium">
                     <span className="flex items-center justify-center w-6 h-6 rounded-full bg-primary text-white shrink-0">
                       <Check className="w-3.5 h-3.5" />
@@ -135,14 +152,14 @@ export default function Landing() {
                   href="#calculator"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-primary text-white font-semibold shadow-lg shadow-primary/30 hover:bg-primary-hover hover:shadow-primary/40 transition"
                 >
-                  Find best mandi
+                  {t.findBestMandi}
                   <ArrowRight className="w-4 h-4" />
                 </a>
                 <a
                   href="#how-it-works"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl border-2 border-slate-300 text-slate-700 font-semibold hover:bg-slate-50 transition"
                 >
-                  See how it works
+                  {t.seeHowItWorks}
                 </a>
               </motion.div>
             </div>
@@ -169,20 +186,14 @@ export default function Landing() {
 
       {/* ─────────────────────────────────────────────────────────────────────
           2. CALCULATOR CARD (CENTERPIECE)
-          NOTE: Background image + overlay are layered behind the form using
-          relative/absolute positioning so we don't affect form layout or logic.
           ───────────────────────────────────────────────────────────────────── */}
       <section
         id="calculator"
         className="relative overflow-hidden"
       >
-        {/* Background image behind the calculator section */}
         <div className="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1687770917377-b5f588761121?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')] bg-cover bg-center" />
-
-        {/* Semi-transparent dark overlay to keep text readable on top of the photo */}
         <div className="absolute inset-0 bg-slate-900/55" />
 
-        {/* Content wrapper stays above background layers and keeps existing spacing & width */}
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
           <motion.div
             initial={{ opacity: 0, y: 16 }}
@@ -191,10 +202,10 @@ export default function Landing() {
             className="text-center mb-12"
           >
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-white">
-              Try it now
+              {t.tryItNow}
             </h2>
             <p className="mt-3 text-slate-100 max-w-xl mx-auto">
-              Enter your details below. We’ll use live government data to find your best mandi.
+              {t.calculatorIntro}
             </p>
           </motion.div>
           <CalculatorCard />
@@ -213,14 +224,14 @@ export default function Landing() {
             className="text-center mb-14"
           >
             <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
-              How it works
+              {t.howItWorks}
             </h2>
             <p className="mt-3 text-slate-600 max-w-2xl mx-auto">
               Four simple steps from your field to the best mandi.
             </p>
           </motion.div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
-            {STEPS.map((step, i) => (
+            {steps.map((step, i) => (
               <motion.div
                 key={step.title}
                 initial={{ opacity: 0, y: 20 }}
@@ -232,7 +243,7 @@ export default function Landing() {
                 <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-primary-light text-primary mb-4">
                   <step.icon className="w-7 h-7" />
                 </div>
-                {i < STEPS.length - 1 && (
+                {i < steps.length - 1 && (
                   <div className="hidden lg:block absolute top-7 left-[calc(50%+2rem)] w-[calc(100%-4rem)] h-0.5 bg-gradient-to-r from-primary-muted to-transparent" />
                 )}
                 <h3 className="font-heading font-semibold text-slate-900">{step.title}</h3>
@@ -254,14 +265,14 @@ export default function Landing() {
           className="text-center mb-14"
         >
           <h2 className="font-heading text-3xl sm:text-4xl font-bold text-slate-900">
-            Why Krishi-Route?
+            {t.whyChooseUs}
           </h2>
           <p className="mt-3 text-slate-600 max-w-2xl mx-auto">
             Built for Indian farmers, powered by government data.
           </p>
         </motion.div>
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {BENEFITS.map((benefit, i) => (
+          {benefits.map((benefit, i) => (
             <motion.div
               key={benefit.title}
               initial={{ opacity: 0, y: 16 }}
@@ -437,13 +448,13 @@ export default function Landing() {
             viewport={{ once: true }}
             className="mt-10"
           >
-            <Link
-              to="#calculator"
+            <a
+              href="#calculator"
               className="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-primary text-white font-semibold text-lg shadow-xl shadow-primary/30 hover:bg-primary-hover hover:shadow-primary/40 transition"
             >
-              Find my best mandi
+              {t.findBestMandiBtn}
               <ArrowRight className="w-5 h-5" />
-            </Link>
+            </a>
           </motion.div>
         </div>
       </section>
@@ -459,19 +470,16 @@ export default function Landing() {
                 🚜
               </span>
               <div>
-                <span className="font-heading font-bold text-slate-900">Krishi-Route</span>
+                <span className="font-heading font-bold text-slate-900">{t.brandName}</span>
                 <p className="text-xs text-slate-500">Smart mandi discovery & profit optimization</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-6 text-sm">
               <a href="#how-it-works" className="text-slate-600 hover:text-primary font-medium">
-                How it works
+                {t.howItWorks}
               </a>
               <a href="#calculator" className="text-slate-600 hover:text-primary font-medium">
-                Find mandi
-              </a>
-              <a href="#calculator" className="text-slate-600 hover:text-primary font-medium">
-                Contact
+                {t.findBestMandi}
               </a>
             </div>
           </div>

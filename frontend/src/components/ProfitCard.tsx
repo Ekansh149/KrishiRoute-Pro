@@ -1,4 +1,5 @@
 import React from 'react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface ProfitCardProps {
   mandi: string;
@@ -35,6 +36,8 @@ const ProfitCard: React.FC<ProfitCardProps> = ({
   arrivalDate,
   isBest
 }) => {
+  const { t } = useLanguage();
+
   return (
     <div style={isBest ? styles.cardBest : styles.card}>
       <div style={styles.header}>
@@ -46,11 +49,11 @@ const ProfitCard: React.FC<ProfitCardProps> = ({
             </p>
           )}
         </div>
-        {isBest && <span style={styles.bestBadge}>BEST</span>}
+        {isBest && <span style={styles.bestBadge}>{t.isBestTag}</span>}
       </div>
       
       <div style={isBest ? { ...styles.profitSection, background: 'rgba(255, 255, 255, 0.1)' } : styles.profitSection}>
-        <div style={styles.profitLabel}>Net Profit</div>
+        <div style={styles.profitLabel}>{t.profitLabel}</div>
         <div style={isBest ? styles.profitValueBest : styles.profitValue}>
           ₹{profit.toLocaleString('en-IN')}
         </div>
@@ -58,28 +61,28 @@ const ProfitCard: React.FC<ProfitCardProps> = ({
 
       <div style={styles.detailsSection}>
         <div style={styles.detailRow}>
-          <span style={styles.label}>Revenue:</span>
+          <span style={styles.label}>{t.revenueLabel}:</span>
           <span style={styles.value}>₹{revenue.toLocaleString('en-IN')}</span>
         </div>
         <div style={styles.detailRow}>
-          <span style={styles.label}>Transport Cost:</span>
+          <span style={styles.label}>{t.transportCostLabel}:</span>
           <span style={styles.value}>₹{transportCost.toLocaleString('en-IN')}</span>
         </div>
         <div style={styles.detailRow}>
-          <span style={styles.label}>Handling Cost:</span>
+          <span style={styles.label}>{t.handlingCostLabel}:</span>
           <span style={styles.value}>₹{handlingCost.toLocaleString('en-IN')}</span>
         </div>
         <div style={styles.detailRow}>
-          <span style={styles.label}>Distance:</span>
-          <span style={styles.value}>{distance} km</span>
+          <span style={styles.label}>{t.popupDistance}:</span>
+          <span style={styles.value}>{distance} {t.kmAway}</span>
         </div>
         <div style={styles.detailRow}>
-          <span style={styles.label}>Price/Quintal:</span>
-          <span style={styles.value}>₹{price.toLocaleString('en-IN')}</span>
+          <span style={styles.label}>{t.mandiPriceLabel}:</span>
+          <span style={styles.value}>₹{price.toLocaleString('en-IN')}{t.perQuintal}</span>
         </div>
         {(minPrice || maxPrice) && (
           <div style={styles.detailRow}>
-            <span style={styles.label}>Price Range:</span>
+            <span style={styles.label}>{t.minMaxPriceLabel}:</span>
             <span style={styles.value}>
               ₹{minPrice?.toLocaleString('en-IN')} - ₹{maxPrice?.toLocaleString('en-IN')}
             </span>
@@ -87,19 +90,19 @@ const ProfitCard: React.FC<ProfitCardProps> = ({
         )}
         {variety && (
           <div style={styles.detailRow}>
-            <span style={styles.label}>Variety:</span>
+            <span style={styles.label}>{t.varietyLabel}:</span>
             <span style={styles.value}>{variety}</span>
           </div>
         )}
         {grade && (
           <div style={styles.detailRow}>
-            <span style={styles.label}>Grade:</span>
+            <span style={styles.label}>{t.gradeLabel}:</span>
             <span style={styles.value}>{grade}</span>
           </div>
         )}
         {arrivalDate && (
           <div style={styles.detailRow}>
-            <span style={styles.label}>Arrival Date:</span>
+            <span style={styles.label}>{t.arrivalDateLabel}:</span>
             <span style={styles.value}>{arrivalDate}</span>
           </div>
         )}

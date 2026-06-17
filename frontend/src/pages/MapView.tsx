@@ -5,6 +5,7 @@ import type { LatLngExpression } from 'leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import MapBounds from '../components/MapBounds';
+import { useLanguage } from '../context/LanguageContext';
 
 // Fix for default markers in react-leaflet
 delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -34,6 +35,7 @@ interface MapViewState {
 const MapView: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const state = location.state as MapViewState;
 
   const [isClient, setIsClient] = useState(false);
@@ -113,7 +115,7 @@ const MapView: React.FC = () => {
   if (!isClient) {
     return (
       <div style={styles.loadingContainer}>
-        <div style={styles.loading}>Loading map...</div>
+        <div style={styles.loading}>{t.loadingMap}</div>
       </div>
     );
   }
@@ -121,9 +123,9 @@ const MapView: React.FC = () => {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h1 style={styles.title}>🗺️ Route Map</h1>
+        <h1 style={styles.title}>🗺️ {t.routeMapTitle}</h1>
         <button style={styles.backButton} onClick={() => navigate('/dashboard', { state })}>
-          ← Back to Dashboard
+          ← {t.backToDashboard}
         </button>
       </div>
 
@@ -161,10 +163,10 @@ const MapView: React.FC = () => {
                       {result.district}, {result.state}
                     </p>
                     <p style={styles.popupText}>
-                      Distance: {result.distance} km
+                      {t.popupDistance}: {result.distance} {t.kmAway}
                     </p>
                     <p style={styles.popupText}>
-                      Profit: ₹{result.profit.toLocaleString('en-IN')}
+                      {t.popupProfit}: ₹{result.profit.toLocaleString('en-IN')}
                     </p>
                   </div>
                 </Popup>
@@ -241,7 +243,7 @@ const MapView: React.FC = () => {
               <Marker position={farmerPosition} icon={customIcon('farmer')}>
                 <Popup>
                   <div style={styles.popup}>
-                    <h4 style={styles.popupTitle}>🚀 Route Start</h4>
+                    <h4 style={styles.popupTitle}>🚀 {t.farmerLocationMarker}</h4>
                     <p style={styles.popupText}>
                       Your Location: {farmerLocation.lat.toFixed(4)}, {farmerLocation.lng.toFixed(4)}
                     </p>
@@ -249,13 +251,13 @@ const MapView: React.FC = () => {
                       Destination: {bestMandi}
                     </p>
                     <p style={styles.popupText}>
-                      Total Distance: {bestMandiResult?.distance} km
+                      {t.popupDistance}: {bestMandiResult?.distance} {t.kmAway}
                     </p>
                     <p style={styles.popupText}>
-                      Crop: {crop} ({quantity} quintals)
+                      {t.cropLabel}: {crop} ({quantity} {t.quintals})
                     </p>
                     <p style={styles.popupText}>
-                      Vehicle: {vehicle}
+                      {t.vehicleLabel}: {vehicle}
                     </p>
                   </div>
                 </Popup>
@@ -266,7 +268,7 @@ const MapView: React.FC = () => {
                 <Marker position={bestMandiPosition} icon={customIcon('best')}>
                   <Popup>
                     <div style={styles.popup}>
-                      <h4 style={styles.popupTitle}>🎯 Route End</h4>
+                      <h4 style={styles.popupTitle}>🎯 {t.bestMandiMarker}</h4>
                       <p style={styles.popupText}>
                         Destination: {bestMandi}
                       </p>
@@ -274,7 +276,7 @@ const MapView: React.FC = () => {
                         {bestMandiResult.district}, {bestMandiResult.state}
                       </p>
                       <p style={styles.popupText}>
-                        Expected Profit: ₹{bestMandiResult.profit.toLocaleString('en-IN')}
+                        {t.profitLabel}: ₹{bestMandiResult.profit.toLocaleString('en-IN')}
                       </p>
                     </div>
                   </Popup>
@@ -286,31 +288,31 @@ const MapView: React.FC = () => {
       </div>
 
       <div style={styles.routeInfo}>
-        <h3 style={styles.routeInfoTitle}>🛣️ Route Information</h3>
+        <h3 style={styles.routeInfoTitle}>🛣️ {t.routeMapTitle}</h3>
         {bestMandiResult && (
           <div style={styles.routeDetails}>
             <div style={styles.routeItem}>
               <span style={styles.routeLabel}>From:</span>
-              <span style={styles.routeValue}>Your Location</span>
+              <span style={styles.routeValue}>{t.farmerLocationMarker}</span>
             </div>
             <div style={styles.routeItem}>
               <span style={styles.routeLabel}>To:</span>
               <span style={styles.routeValue}>{bestMandi}</span>
             </div>
             <div style={styles.routeItem}>
-              <span style={styles.routeLabel}>Driving Distance:</span>
-              <span style={styles.routeValue}>{bestMandiResult.distance} km</span>
+              <span style={styles.routeLabel}>{t.drivingDistanceLabel}:</span>
+              <span style={styles.routeValue}>{bestMandiResult.distance} {t.kmAway}</span>
             </div>
             <div style={styles.routeItem}>
-              <span style={styles.routeLabel}>Straight Distance:</span>
-              <span style={styles.routeValue}>{straightLineDistance.toFixed(1)} km</span>
+              <span style={styles.routeLabel}>{t.straightLineDistanceLabel}:</span>
+              <span style={styles.routeValue}>{straightLineDistance.toFixed(1)} {t.kmAway}</span>
             </div>
             <div style={styles.routeItem}>
-              <span style={styles.routeLabel}>Transport Cost:</span>
+              <span style={styles.routeLabel}>{t.transportCostLabel}:</span>
               <span style={styles.routeValue}>₹{(bestMandiResult.distance * (vehicle === 'Tractor' ? 15 : vehicle === 'Tata Ace' ? 20 : 35)).toLocaleString('en-IN')}</span>
             </div>
             <div style={styles.routeItem}>
-              <span style={styles.routeLabel}>Net Profit:</span>
+              <span style={styles.routeLabel}>{t.profitLabel}:</span>
               <span style={styles.routeValue}>₹{bestMandiResult.profit.toLocaleString('en-IN')}</span>
             </div>
           </div>
@@ -322,11 +324,11 @@ const MapView: React.FC = () => {
         <div style={styles.legendItems}>
           <div style={styles.legendItem}>
             <div style={{ ...styles.legendColor, backgroundColor: '#3b82f6' }}></div>
-            <span>🚀 Route Start (Your Location)</span>
+            <span>🚀 {t.farmerLocationMarker}</span>
           </div>
           <div style={styles.legendItem}>
             <div style={{ ...styles.legendColor, backgroundColor: '#10b981' }}></div>
-            <span>🎯 Route End (Best Mandi)</span>
+            <span>🎯 {t.bestMandiMarker}</span>
           </div>
           <div style={styles.legendItem}>
             <div style={{ ...styles.legendColor, backgroundColor: '#f59e0b' }}></div>
@@ -334,7 +336,7 @@ const MapView: React.FC = () => {
           </div>
           <div style={styles.legendItem}>
             <div style={{ ...styles.legendColor, backgroundColor: '#6b7280' }}></div>
-            <span>Other Mandis</span>
+            <span>{t.otherMandiMarker}s</span>
           </div>
           <div style={styles.legendItem}>
             <div style={{ 
@@ -352,17 +354,17 @@ const MapView: React.FC = () => {
               border: '2px dashed #ef4444',
               height: '4px'
             }}></div>
-            <span>📏 Direct Line (Straight Distance)</span>
+            <span>📏 Direct Line ({t.straightLineDistanceLabel})</span>
           </div>
         </div>
       </div>
 
       <div style={styles.actions}>
         <button style={styles.secondaryButton} onClick={() => navigate('/dashboard', { state })}>
-          Back to Dashboard
+          {t.backToDashboard}
         </button>
         <button style={styles.primaryButton} onClick={() => navigate('/')}>
-          New Search
+          {t.newSearch}
         </button>
       </div>
     </div>

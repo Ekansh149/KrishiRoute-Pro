@@ -2,6 +2,7 @@ import React from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import ProfitCard from '../components/ProfitCard';
 import ProfitChart from '../components/ProfitChart';
+import { useLanguage } from '../context/LanguageContext';
 
 interface DashboardState {
   bestMandi: string;
@@ -34,6 +35,7 @@ interface DashboardState {
 const Dashboard: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const state = location.state as DashboardState;
 
   if (!state) {
@@ -62,36 +64,39 @@ const Dashboard: React.FC = () => {
   return (
     <div style={styles.container}>
       <div style={styles.header}>
-        <h1 style={styles.title}>📊 Profit Analysis Results</h1>
+        <h1 style={styles.title}>📊 {t.profitAnalysisResults}</h1>
         <button style={styles.newSearchButton} onClick={handleNewSearch}>
-          New Search
+          {t.newSearch}
         </button>
       </div>
 
       <div style={styles.summarySection}>
-        <h2 style={styles.summaryTitle}>Input Summary</h2>
+        <h2 style={styles.summaryTitle}>{t.inputSummary}</h2>
         <div style={styles.summaryGrid}>
-          <span style={styles.summaryItem}>Crop: {crop}</span>
-          <span style={styles.summaryItem}>Quantity: {quantity} quintals</span>
-          <span style={styles.summaryItem}>Vehicle: {vehicle}</span>
+          <span style={styles.summaryItem}>{t.cropLabel}: {crop}</span>
+          <span style={styles.summaryItem}>{t.quantityValue}: {quantity} {t.quintals}</span>
+          <span style={styles.summaryItem}>{t.vehicleLabel}: {vehicle}</span>
         </div>
       </div>
 
       <div style={styles.bestMandiSection}>
-        <h2 style={styles.bestMandiTitle}>🏆 Recommended Mandi: {bestMandi}</h2>
+        <h2 style={styles.bestMandiTitle}>🏆 {t.recommendedMandiTitle}: {bestMandi}</h2>
         <p style={styles.bestMandiDescription}>
-          This mandi offers the maximum net profit considering transport costs and distance.
+          {t.recommendedMandiDesc}
         </p>
         {totalMandisFound && (
           <p style={styles.dataInfo}>
-            📊 Found {totalMandisFound} mandis for {crop} | Source: {dataSource}
+            {t.mandiFoundStatus
+              .replace('{count}', String(totalMandisFound))
+              .replace('{crop}', crop)
+              .replace('{source}', dataSource || '')}
           </p>
         )}
         {bestMandiResult && (
           <div style={styles.bestMandiDetails}>
             <span style={styles.detailItem}>📍 {bestMandiResult.district}, {bestMandiResult.state}</span>
-            <span style={styles.detailItem}>📏 {bestMandiResult.distance} km away</span>
-            <span style={styles.detailItem}>💰 ₹{bestMandiResult.price}/quintal</span>
+            <span style={styles.detailItem}>📏 {bestMandiResult.distance} {t.kmAway}</span>
+            <span style={styles.detailItem}>💰 ₹{bestMandiResult.price}{t.perQuintal}</span>
           </div>
         )}
       </div>
@@ -123,10 +128,10 @@ const Dashboard: React.FC = () => {
 
       <div style={styles.actions}>
         <button style={styles.secondaryButton} onClick={handleNewSearch}>
-          New Search
+          {t.newSearch}
         </button>
         <button style={styles.primaryButton} onClick={handleMapView}>
-          View Route Map
+          {t.viewRouteMapBtn}
         </button>
       </div>
     </div>

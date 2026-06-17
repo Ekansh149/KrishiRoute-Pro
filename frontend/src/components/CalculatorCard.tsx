@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   AlertCircle,
 } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 const CROPS = [
   'Onion', 'Tomato', 'Potato', 'Mustard', 'Cotton', 'Castor Seed',
@@ -30,6 +31,7 @@ interface FormData {
 
 export default function CalculatorCard() {
   const navigate = useNavigate();
+  const { t } = useLanguage();
   const [formData, setFormData] = useState<FormData>({
     crop: 'Onion',
     quantity: 10,
@@ -62,13 +64,13 @@ export default function CalculatorCard() {
               lat: position.coords.latitude,
               lng: position.coords.longitude,
             },
-            locationSearch: 'Current Location',
+            locationSearch: t.currentLocationBtn,
           }));
           setError('');
         },
-        () => setError('Unable to get your location. Please enter manually.')
+        () => setError(t.locationError)
       );
-    } else setError('Geolocation is not supported.');
+    } else setError(t.geolocationNotSupported);
   };
 
   const geocodeLocation = async (searchQuery: string) => {
@@ -87,7 +89,7 @@ export default function CalculatorCard() {
     setError('');
     try {
       let location = formData.farmerLocation;
-      if (formData.locationSearch && formData.locationSearch !== 'Current Location')
+      if (formData.locationSearch && formData.locationSearch !== t.currentLocationBtn)
         location = await geocodeLocation(formData.locationSearch);
 
       const response = await fetch('http://localhost:3001/api/calculate-profit', {
@@ -104,7 +106,7 @@ export default function CalculatorCard() {
       if (!response.ok) throw new Error(result.error || 'Failed to calculate profit');
       navigate('/dashboard', { state: result });
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Something went wrong');
+      setError(err instanceof Error ? err.message : t.calculationError);
     } finally {
       setIsLoading(false);
     }
@@ -124,14 +126,14 @@ export default function CalculatorCard() {
         <div className="relative p-6 sm:p-8 md:p-10">
           <div className="flex items-center gap-2 text-sm font-medium text-primary mb-6">
             <CheckCircle2 className="w-4 h-4 shrink-0" />
-            <span>Live prices from Government API (data.gov.in)</span>
+            <span>{t.livePricesGov}</span>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
                 <Sprout className="w-4 h-4 text-primary" />
-                Select crop
+                {t.selectCrop}
               </label>
               <select
                 name="crop"
@@ -150,7 +152,7 @@ export default function CalculatorCard() {
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
                 <Scale className="w-4 h-4 text-primary" />
-                Quantity (quintals)
+                {t.quantityLabel}
               </label>
               <input
                 type="number"
@@ -166,7 +168,7 @@ export default function CalculatorCard() {
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
                 <Truck className="w-4 h-4 text-primary" />
-                Transport vehicle
+                {t.transportVehicle}
               </label>
               <select
                 name="vehicle"
@@ -174,23 +176,23 @@ export default function CalculatorCard() {
                 onChange={handleChange}
                 className="w-full px-4 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-800 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
               >
-                <option value="Tractor">Tractor (₹15/km)</option>
-                <option value="Tata Ace">Tata Ace (₹20/km)</option>
-                <option value="Truck">Truck (₹35/km)</option>
+                <option value="Tractor">{t.vehicleTractor}</option>
+                <option value="Tata Ace">{t.vehicleTataAce}</option>
+                <option value="Truck">{t.vehicleTruck}</option>
               </select>
             </div>
 
             <div>
               <label className="flex items-center gap-2 text-sm font-semibold text-slate-700 mb-2">
                 <MapPin className="w-4 h-4 text-primary" />
-                Your location
+                {t.yourLocation}
               </label>
               <div className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="text"
                   value={formData.locationSearch}
                   onChange={handleLocationSearchChange}
-                  placeholder="City, village, or address"
+                  placeholder={t.locationPlaceholder}
                   className="flex-1 px-4 py-3 rounded-xl border-2 border-slate-200 bg-white text-slate-800 placeholder:text-slate-400 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition"
                 />
                 <button
@@ -199,7 +201,7 @@ export default function CalculatorCard() {
                   className="px-4 py-3 rounded-xl border-2 border-slate-200 bg-slate-50 text-slate-700 font-medium hover:bg-slate-100 hover:border-slate-300 transition shrink-0 flex items-center justify-center gap-2"
                 >
                   <MapPin className="w-4 h-4" />
-                  Current location
+                  {t.currentLocationBtn}
                 </button>
               </div>
             </div>
@@ -221,10 +223,10 @@ export default function CalculatorCard() {
               {isLoading ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  Calculating best mandi…
+                  {t.calculatingBtn}
                 </>
               ) : (
-                'Find best mandi'
+                t.findBestMandiBtn
               )}
             </motion.button>
           </form>
