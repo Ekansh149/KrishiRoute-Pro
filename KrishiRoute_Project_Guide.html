@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Krishi-Route Project Guide & Documentation</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+    
+    :root {
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --slate-600: #475569;
+      --slate-500: #64748b;
+      --slate-100: #f1f5f9;
+      --slate-50: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--slate-700);
+      background-color: var(--slate-50);
+      line-height: 1.6;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: white;
+      padding: 60px;
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--slate-100);
+    }
+
+    /* Print styling overrides */
+    @media print {
+      body {
+        background-color: white;
+        padding: 0;
+      }
+      .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+        max-width: 100%;
+      }
+      .page-break {
+        page-break-before: always;
+      }
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+      border-bottom: 2px solid var(--slate-100);
+      padding-bottom: 40px;
+    }
+
+    .logo {
+      font-size: 50px;
+      margin-bottom: 15px;
+      display: inline-block;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      color: var(--slate-800);
+      font-size: 2.5rem;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--slate-500);
+      font-size: 1.1rem;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--slate-800);
+      font-size: 1.8rem;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border-left: 5px solid var(--primary);
+      padding-left: 15px;
+    }
+
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600;
+      color: var(--slate-800);
+      font-size: 1.25rem;
+      margin-top: 25px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 15px;
+      font-size: 1rem;
+      color: var(--slate-600);
+    }
+
+    strong {
+      color: var(--slate-800);
+      font-weight: 600;
+    }
+
+    ul, ol {
+      margin-bottom: 20px;
+      margin-left: 20px;
+    }
+
+    li {
+      margin-bottom: 8px;
+      color: var(--slate-600);
+    }
+
+    /* Code Blocks */
+    pre {
+      background: var(--slate-100);
+      border-radius: 12px;
+      padding: 15px 20px;
+      overflow-x: auto;
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 0.9rem;
+      color: var(--slate-800);
+      border: 1px solid rgba(0,0,0,0.05);
+      margin-bottom: 20px;
+    }
+
+    /* Diagrams box */
+    .diagram-box {
+      background: var(--slate-50);
+      border: 2px dashed var(--slate-100);
+      border-radius: 16px;
+      padding: 25px;
+      margin: 20px 0;
+      font-family: monospace;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--slate-700);
+      overflow-x: auto;
+    }
+
+    /* Highlight badge */
+    .badge {
+      display: inline-block;
+      background: #e6fcf5;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 60px;
+      padding-top: 30px;
+      border-t: 1px solid var(--slate-100);
+      font-size: 0.85rem;
+      color: var(--slate-400);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">🚜🌾</div>
+      <h1>Krishi-Route</h1>
+      <p class="subtitle">Complete Project Guide & Interview Preparation Portfolio Documentation</p>
+    </header>
+
+    <h2>1. Executive Summary & Problem Scope</h2>
+    <p>
+      <strong>Krishi-Route</strong> is a geospatial logistics and profit-optimization platform engineered for agricultural communities. In developing nations like India, farmers frequently sell crops at the closest market (Mandi) out of convenience or lack of pricing transparency. This standard practice incurs a loss of <strong>₹5,000 to ₹10,000 per trip</strong> due to unseen transportation costs, price discrepancies, and underutilized logistics capacity.
+    </p>
+    <p>
+      Krishi-Route addresses this by computing optimal net profit destinations and coordinating a shared-logistics transport framework to pool resources and split transportation expenses equally.
+    </p>
+
+    <h2>2. Technical Architecture & Tech Stack</h2>
+    <p>The system is architected on the modern, robust <strong>MERN (MongoDB, Express, React, Node.js)</strong> stack, built entirely with <strong>TypeScript</strong> for compile-time safety:</p>
+    <ul>
+      <li><strong>Frontend Web Client</strong>: React.js (Vite environment), TailwindCSS for user interface layout, Leaflet maps for route tracing, and Framer Motion for premium user micro-interactions.</li>
+      <li><strong>Authentication Service</strong>: Clerk Auth for user credentials, sessions, and protected routes verification.</li>
+      <li><strong>Backend Web API</strong>: Node.js with Express.js REST controllers.</li>
+      <li><strong>Database System</strong>: MongoDB utilizing Mongoose ODM (Object Document Mapper) for structured schema representation.</li>
+      <li><strong>Geospatial Engine</strong>: Nominatim API for forward geocoding, and OSRM (Open Source Routing Machine) API for driving distance matrix calculations.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <h2>3. Database Schema Blueprint</h2>
+    <p>We designed clean, indexed Mongoose schemas optimized for performance:</p>
+    
+    <h3>User Document (`User.js` Model)</h3>
+    <pre>
+const UserSchema = new mongoose.Schema({
+  clerkId: { type: String, required: true, unique: true },
+  name: { type: String, required: true },
+  email: { type: String, required: true },
+  role: { type: String, enum: ['Farmer', 'Transporter', 'None'], default: 'None' },
+  createdAt: { type: Date, default: Date.now }
+});</pre>
+
+    <h3>Ride Document (`Ride.js` Model)</h3>
+    <pre>
+const RideSchema = new mongoose.Schema({
+  transporterId: { type: String, required: true },
+  transporterName: { type: String, required: true },
+  source: { type: String, required: true },
+  destination: { type: String, required: true },
+  capacity: { type: Number, required: true },
+  availableSpace: { type: Number, required: true },
+  cost: { type: Number, required: true },
+  participants: [{
+    farmerId: { type: String, required: true },
+    farmerName: { type: String, required: true },
+    spaceBooked: { type: Number, required: true }
+  }],
+  status: { type: String, enum: ['active', 'completed', 'cancelled'], default: 'active' },
+  createdAt: { type: Date, default: Date.now }
+});</pre>
+
+    <h2>4. Core Project Workflows</h2>
+    
+    <h3>A. Onboarding & Registration Sync</h3>
+    <div class="diagram-box">
+[Clerk Auth Signup]
+        │
+        ▼ (POST /api/auth/sync)
+[Sync Profile in MongoDB] ──(Checks Role?)
+        │
+        ├── None ──► [Onboard /select-role Screen] ──► [Update MongoDB Role]
+        │
+        └── Farmer/Transporter ──► [Direct Dashboard Login]
+    </div>
+
+    <h3>B. Intelligent Mandi Recommendation Engine</h3>
+    <p>
+      To query real-time maps for 100+ mandis takes ~35s. We engineered a <strong>Hybrid Search</strong>:
+    </p>
+    <ol>
+      <li><strong>Filter</strong>: Find all Mandis matching the selected crop.</li>
+      <li><strong>Haversine Pre-filter</strong>: Calculate straight-line distance mathematically in O(1) time, ranking top candidates.</li>
+      <li><strong>OSRM Call</strong>: Query precise driving distance and route geometry for only the <strong>top 5</strong> candidates, bringing the API response time down to <strong>~3 seconds</strong>.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <h3>C. Cooperative Ride-Sharing Cost Allocation</h3>
+    <p>
+      Transporters publish routes, and farmers join by booking carrying volume. Expenses are split equally:
+    </p>
+    <pre>Cost Split Per Farmer = Total Trip Cost / Number of Joined Farmers</pre>
+    <p>
+      For example, if a route costs ₹3,000:
+      <br>• 1 Farmer Joins: Farmer pays ₹3,000.
+      <br>• 2 Farmers Join: Each farmer pays ₹1,500.
+      <br>• 3 Farmers Join: Each farmer pays ₹1,000.
+    </p>
+
+    <h2>5. Scalable Localization (Vernacular Context)</h2>
+    <p>
+      To support localized regional languages without adding heavy dependencies, we implemented a custom React Context provider mapping text keys:
+    </p>
+    <ul>
+      <li><strong>Supported</strong>: English, Hindi (हिंदी), Punjabi (ਪੰਜਾਬੀ), Marathi (मराठी), and Telugu (తెలుగు).</li>
+      <li><strong>State Management</strong>: `LanguageContext.tsx` handles language updates and caches choices in browser `localStorage` for session persistence.</li>
+    </ul>
+
+    <h2>6. Interview Q&A Cheatsheet</h2>
+    <p>Use these answers when explaining this project to interviewers:</p>
+    
+    <p><strong>Q: Why did you embed participants inside the Ride collection instead of creating a separate mapping collection?</strong></p>
+    <p><em>A: In MongoDB, embedding subdocuments is optimal when the data is tightly coupled and does not exceed the 16MB document limit. Since a truck will rarely have more than 5-10 participating farmers, embedding participants prevents expensive index lookup operations and speeds up reads.</em></p>
+
+    <p><strong>Q: How did you solve the synchronization between Clerk Auth and your database?</strong></p>
+    <p><em>A: We implemented an auth sync middleware endpoint `/sync` that triggers on frontend render if a user is logged in. It securely upserts the Clerk profile details into MongoDB and assigns user roles during onboarding. We also added duplicate key handlers in the save block to resolve race conditions.</em></p>
+
+    <div class="footer-note">
+      <p>Krishi-Route Portfolio Project Document • Open in browser and print (Ctrl+P) to save as PDF</p>
+    </div>
+  </div>
+
+</body>
+</html>

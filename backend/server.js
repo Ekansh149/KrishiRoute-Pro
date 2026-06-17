@@ -1,10 +1,21 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
-const path = require('path');
+const mongoose = require('mongoose');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/krishiroute';
+
+// Database Connection
+mongoose
+  .connect(MONGODB_URI)
+  .then(() => {
+    console.log('Successfully connected to MongoDB.');
+  })
+  .catch((err) => {
+    console.error('MongoDB connection error:', err);
+  });
 
 // Middleware
 app.use(cors());
@@ -12,6 +23,8 @@ app.use(express.json());
 
 // Routes
 app.use('/api', require('./routes/calculateProfit'));
+app.use('/api/auth', require('./routes/auth'));
+app.use('/api/rides', require('./routes/rides'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

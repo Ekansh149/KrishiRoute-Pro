@@ -13,13 +13,13 @@ import {
   MapPinned,
   Heart,
   Quote,
-  ChevronRight,
 } from 'lucide-react';
 import CalculatorCard from '../components/CalculatorCard';
 import { useLanguage } from '../context/LanguageContext';
+import Navbar from '../components/Navbar';
 
 export default function Landing() {
-  const { language, setLanguage, t } = useLanguage();
+  const { t } = useLanguage();
 
   const highlights = [
     t.highlight1,
@@ -61,46 +61,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-[hsl(var(--krishi-neutral-bg))]">
-      {/* ─────────────────────────────────────────────────────────────────────
-          NAV
-          ───────────────────────────────────────────────────────────────────── */}
-      <nav className="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-md">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2">
-            <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-primary text-white text-lg shadow-lg shadow-primary/25">
-              🚜
-            </span>
-            <span className="font-heading font-bold text-slate-800">{t.brandName}</span>
-          </Link>
-          <div className="flex items-center gap-3">
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
-              {t.liveApi}
-            </span>
-            
-            {/* Language Switcher Dropdown */}
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value as any)}
-              className="bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold py-1.5 px-2 sm:px-2.5 rounded-xl border border-slate-200 outline-none cursor-pointer transition"
-            >
-              <option value="en">English</option>
-              <option value="hi">हिंदी</option>
-              <option value="pa">ਪੰਜਾਬੀ</option>
-              <option value="mr">मराठी</option>
-              <option value="te">తెలుగు</option>
-            </select>
-
-            <a
-              href="#calculator"
-              className="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl bg-primary text-white font-semibold text-xs sm:text-sm hover:bg-primary-hover transition"
-            >
-              {t.findBestMandi}
-              <ChevronRight className="w-4 h-4" />
-            </a>
-          </div>
-        </div>
-      </nav>
+      <Navbar />
 
       {/* ─────────────────────────────────────────────────────────────────────
           1. HERO
